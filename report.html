@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายงานผลการตรวจเวร - CleanCheck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Sarabun', sans-serif; }
+    .font-display { font-family: 'Kanit', sans-serif; }
+    body {
+      background:
+        radial-gradient(1200px 600px at 100% -8%, #DCF6EA 0%, transparent 58%),
+        radial-gradient(1000px 600px at -10% 0%, #DCEEFF 0%, transparent 58%),
+        linear-gradient(180deg, #F3FAFF 0%, #F8FBFA 55%, #F1FBF6 100%);
+      background-attachment: fixed;
+    }
+    .badge-dot {
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .room-card { animation: fadeUp 0.35s ease-out both; }
+    .bar-fill { transition: width 0.6s cubic-bezier(.4,0,.2,1); }
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; inset: 0; width: 100%; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+      .room-card { animation: none; }
+      .bar-fill { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-blue-900/5 px-4 py-3 sm:py-4 shadow-sm shadow-blue-100/40">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <span class="relative p-2 rounded-2xl bg-gradient-to-tr from-blue-600 to-emerald-500 text-white shadow-md shadow-blue-200 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="4" rx="1"/><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><path d="m9 13 2 2 4-4"/></svg>
+          <span class="badge-dot absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-display font-bold text-sm sm:text-lg text-blue-950 tracking-wide leading-tight truncate">CleanCheck Report</h1>
+          <span class="status-pill text-[9px] sm:text-[10px] font-bold tracking-wide text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2 py-0.5 mt-0.5">สรุปผลการตรวจรายวัน</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 active:bg-blue-100 text-blue-700 font-bold text-xs px-3 py-2.5 sm:py-2 rounded-xl transition-all shadow-sm border border-blue-100 shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span class="hidden xs:inline">กลับ</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 mt-5 sm:mt-8">
+
+    <section class="bg-white border border-blue-900/10 rounded-3xl p-4 sm:p-6 shadow-sm shadow-blue-100/50 mb-4 sm:mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 sm:gap-5">
+      <div>
+        <h2 class="font-display font-bold text-base sm:text-lg text-slate-800">ค้นหาประวัติการตรวจ</h2>
+        <p class="text-xs font-semibold text-slate-400 mt-0.5">เลือกวันที่ต้องการดูรายงาน หรือระบบจะดึงข้อมูลล่าสุดให้โดยอัตโนมัติ</p>
+      </div>
+
+      <div class="relative flex items-center gap-3 bg-gradient-to-r from-blue-50 to-emerald-50 border border-blue-100 rounded-2xl px-3 py-3 sm:py-2.5 w-full md:max-w-xs">
+        <span class="w-9 h-9 rounded-xl bg-white text-blue-600 flex items-center justify-center border border-blue-100 shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <input id="reportDate" type="date" class="bg-transparent text-blue-950 font-bold text-sm focus:outline-none cursor-pointer w-full">
+      </div>
+    </section>
+
+    <section id="metaSection" class="hidden flex-col gap-4 sm:gap-5 mb-5 sm:mb-6">
+      <div class="bg-white border border-blue-900/10 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 shadow-sm">
+        <div>
+          <p class="text-[10px] font-bold text-blue-500/80 uppercase tracking-wider">สภานักเรียนผู้รับผิดชอบ</p>
+          <p id="inspectorName" class="font-display font-extrabold text-slate-800 text-base sm:text-lg mt-0.5">-</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[10px] font-bold text-blue-500/80 uppercase tracking-wider">เวลาอัปเดตล่าสุด</p>
+          <p id="updateTime" class="font-semibold text-slate-600 text-sm mt-0.5">-</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-blue-600 to-emerald-500 rounded-3xl p-4 sm:p-5 shadow-md shadow-blue-200/60 text-white">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <p class="font-display font-bold text-sm sm:text-base">สรุปผลรวมทั้งหมด 12 ห้องเรียน</p>
+          <span id="summaryCount" class="font-display font-extrabold text-sm sm:text-base bg-white/15 rounded-full px-3 py-1">-/-</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">
+          <div id="summaryBar" class="bar-fill h-full rounded-full bg-white" style="width:0%"></div>
+        </div>
+        <div class="flex items-center gap-4 mt-3 text-xs font-bold">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-white"></span><span id="cleanCount">0</span>&nbsp;ห้องผ่านการตรวจ</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-200"></span><span id="issueCount">0</span>&nbsp;ห้องพบจุดบกพร่อง</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="contentArea">
+      <div id="roomGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5"></div>
+    </div>
+
+    <div id="emptyState" class="hidden flex flex-col items-center justify-center text-center py-14 sm:py-16 px-4 bg-white border border-blue-100 rounded-3xl shadow-sm max-w-2xl mx-auto mt-6 sm:mt-10">
+      <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center mb-5 border border-blue-100 mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h3 class="font-display font-bold text-slate-800 text-lg sm:text-xl">ไม่พบรายงานข้อมูล</h3>
+      <p class="text-sm font-semibold text-slate-500 mt-2.5 leading-relaxed max-w-md mx-auto">
+        ไม่พบข้อมูลส่วนนี้ในฐานข้อมูลหรือข้อมูลส่วนนี้ถูกลบออกไปแล้ว
+      </p>
+    </div>
+
+    <div id="loadingState" class="flex flex-col items-center justify-center py-20 sm:py-24">
+      <div class="animate-spin rounded-full h-10 w-10 border-4 border-blue-200 border-t-emerald-500 mb-4"></div>
+      <p class="text-sm font-bold text-slate-500">กำลังเชื่อมต่อคลาวด์ ดึงผลรายงานผลล่าสุด...</p>
+    </div>
+
+  </main>
+  
+  <footer class="relative z-10 py-5 text-center text-xs text-sky-400">
+      &copy; 2026 CleanCheck · โรงเรียนเสม็ดจวนวิทยาคม
+  </footer>
+
+  <script type="module" src="report.js"></script>
+</body>
+</html>
